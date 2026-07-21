@@ -279,6 +279,14 @@ input[type="range"] {
   letter-spacing: -0.018em;
   line-height: 1.42;
   text-wrap: pretty;
+  transform-origin: center top;
+  transition: transform 160ms ease;
+  will-change: transform;
+}
+
+body.mirrored .teleprompter-content,
+body.mirrored .countdown {
+  transform: scaleX(-1);
 }
 
 .teleprompter-content > :first-child {
@@ -383,6 +391,8 @@ input[type="range"] {
   font-variant-numeric: tabular-nums;
   line-height: 1;
   backdrop-filter: blur(5px);
+  transform-origin: center;
+  transition: transform 160ms ease;
 }
 
 .countdown[hidden] {

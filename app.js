@@ -14,6 +14,7 @@
     pause: document.querySelector("#pause"),
     reset: document.querySelector("#reset"),
     invert: document.querySelector("#invert"),
+    mirror: document.querySelector("#mirror"),
     fullscreen: document.querySelector("#fullscreen"),
     viewer: document.querySelector("#viewer"),
     emptyState: document.querySelector("#empty-state"),
@@ -27,6 +28,7 @@
     speed: 36,
     delay: 5,
     inverted: false,
+    mirrored: false,
   };
 
   const exampleMarkdown = `# Проверка суфлёра
@@ -40,6 +42,7 @@
 - Стрелка вверх ускоряет текст.
 - Стрелка вниз замедляет текст.
 - Клавиша I меняет светлую тему на тёмную.
+- Клавиша M включает режим зеркала.
 
 Если темп неудобный, остановитесь, настройте скорость и снова нажмите «Старт».
 
@@ -168,6 +171,7 @@
           speed: readNumber(elements.speed, defaults.speed),
           delay: readNumber(elements.delay, defaults.delay),
           inverted: document.body.classList.contains("inverted"),
+          mirrored: document.body.classList.contains("mirrored"),
         }),
       );
     } catch (_error) {
@@ -188,6 +192,8 @@
     elements.delay.value = clamp(Number(settings.delay), 0, 60);
     document.body.classList.toggle("inverted", Boolean(settings.inverted));
     elements.invert.setAttribute("aria-pressed", String(Boolean(settings.inverted)));
+    document.body.classList.toggle("mirrored", Boolean(settings.mirrored));
+    elements.mirror.setAttribute("aria-pressed", String(Boolean(settings.mirrored)));
     updateSettingsDisplay();
   }
 
@@ -400,6 +406,12 @@
     persistSettings();
   }
 
+  function toggleMirror() {
+    const mirrored = document.body.classList.toggle("mirrored");
+    elements.mirror.setAttribute("aria-pressed", String(mirrored));
+    persistSettings();
+  }
+
   async function toggleFullscreen() {
     try {
       if (document.fullscreenElement) {
@@ -462,6 +474,12 @@
       return;
     }
 
+    if (event.key.toLowerCase() === "m") {
+      event.preventDefault();
+      toggleMirror();
+      return;
+    }
+
     if (event.key.toLowerCase() === "r" || event.key === "Home") {
       event.preventDefault();
       resetPlayback();
@@ -482,6 +500,7 @@
   elements.pause.addEventListener("click", togglePause);
   elements.reset.addEventListener("click", resetPlayback);
   elements.invert.addEventListener("click", toggleInversion);
+  elements.mirror.addEventListener("click", toggleMirror);
   elements.fullscreen.addEventListener("click", () => void toggleFullscreen());
   document.addEventListener("fullscreenchange", updateFullscreenButton);
   document.addEventListener("keydown", handleKeydown);

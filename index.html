@@ -39,6 +39,15 @@
         <button class="button button-secondary" id="pause" type="button" disabled>Пауза</button>
         <button class="button button-secondary" id="reset" type="button" disabled>Сброс</button>
         <button class="button button-secondary" id="invert" type="button" aria-pressed="false">Инверсия</button>
+        <button
+          class="button button-secondary"
+          id="mirror"
+          type="button"
+          aria-pressed="false"
+          title="Отразить текст для телесуфлёрного стекла"
+        >
+          Зеркало
+        </button>
         <button class="button button-secondary" id="fullscreen" type="button">На весь экран</button>
       </div>
     </header>
@@ -57,7 +66,7 @@
 
     <footer class="status-bar">
       <span id="status" role="status" aria-live="polite">Ожидание файла</span>
-      <span class="shortcuts">Пробел — пауза · ↑/↓ — скорость · F — fullscreen · I — инверсия</span>
+      <span class="shortcuts">Пробел — пауза · ↑/↓ — скорость · M — зеркало · F — fullscreen · I — инверсия</span>
     </footer>
 
     <script src="./app.js"></script>
